@@ -1,0 +1,11 @@
+.local/
+_work/
+qa/
+node_modules/
+.vercel/
+.env*
+*.zip
+*.docx
+index-1.html
+.DS_Store
+Thumbs.db

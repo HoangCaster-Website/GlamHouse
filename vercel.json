@@ -1,0 +1,144 @@
+{
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "glamhouse-ffm.de"
+        }
+      ],
+      "destination": "https://www.glamhouse-ffm.de/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/standorte",
+      "destination": "/#studios",
+      "permanent": true
+    },
+    {
+      "source": "/standorte/frankfurt",
+      "destination": "/#frankfurt",
+      "permanent": true
+    },
+    {
+      "source": "/standorte/hofheim",
+      "destination": "/#hofheim",
+      "permanent": true
+    },
+    {
+      "source": "/behandlungen",
+      "destination": "/#behandlungen",
+      "permanent": true
+    },
+    {
+      "source": "/preise",
+      "destination": "/#preise",
+      "permanent": true
+    },
+    {
+      "source": "/preise-2",
+      "destination": "/#preise-hof",
+      "permanent": true
+    },
+    {
+      "source": "/galerie",
+      "destination": "/#galerie",
+      "permanent": true
+    },
+    {
+      "source": "/gutscheine",
+      "destination": "/#gutscheine",
+      "permanent": true
+    },
+    {
+      "source": "/geschenkgutschein",
+      "destination": "/#gutscheine",
+      "permanent": true
+    },
+    {
+      "source": "/kontakt",
+      "destination": "/#kontakt",
+      "permanent": true
+    },
+    {
+      "source": "/about-us",
+      "destination": "/#ueber-uns",
+      "permanent": true
+    },
+    {
+      "source": "/erfahrungsberichte",
+      "destination": "/#bewertungen",
+      "permanent": true
+    },
+    {
+      "source": "/angebote",
+      "destination": "/#behandlungen",
+      "permanent": true
+    },
+    {
+      "source": "/produkt/augenbrauen-henna-brows-microblading-powder-brows",
+      "destination": "/#lashes-brows",
+      "permanent": true
+    },
+    {
+      "source": "/produkt/permanent-make-up",
+      "destination": "/#pmu",
+      "permanent": true
+    },
+    {
+      "source": "/produkt/wimpernverlaengerung",
+      "destination": "/#extensions",
+      "permanent": true
+    },
+    {
+      "source": "/produkt/wellness-gesichtsbehandlung-porentiefe-gesichtsreinigung-mit-phidrofacial-hautverjuengerung-mit-microneedling-mesoskinline",
+      "destination": "/#facials",
+      "permanent": true
+    },
+    {
+      "source": "/buchung-2",
+      "destination": "/#kontakt-hof",
+      "permanent": true
+    },
+    {
+      "source": "/impressum",
+      "destination": "/impressum.html",
+      "permanent": true
+    },
+    {
+      "source": "/datenschutzerklarung",
+      "destination": "/datenschutz.html",
+      "permanent": true
+    },
+    {
+      "source": "/datenschutz",
+      "destination": "/datenschutz.html",
+      "permanent": true
+    },
+    {
+      "source": "/agb",
+      "destination": "/agb.html",
+      "permanent": true
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=()"
+        }
+      ]
+    }
+  ]
+}
