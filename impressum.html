@@ -42,7 +42,13 @@
           <a href="index.html#gutscheine">Gutscheine</a>
         </nav>
         <button class="btn" data-book>
-          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 5h12q3 0 3 3v10q0 3-3 3H6q-3 0-3-3V8q0-3 3-3M7 2v6m10-6v6M3 11h18m-13 4h2m4 0h2"/></svg>
+          <svg class="calendar" viewBox="0 0 30 30" aria-hidden="true">
+            <g id="booking-calendar">
+              <path d="M23 14v9a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V9a3 3 0 0 1 3-3h11M8 3v6m8-6v6M3 12h15" />
+              <path d="m9 19 2.5 2.5L17 16" />
+            </g>
+            <path class="glint" fill="currentColor" stroke="none" d="M24 0Q24.5 7 30 7.5Q24.5 8 24 15Q23.5 8 18 7.5Q23.5 7 24 0" />
+          </svg>
           Termin buchen
         </button>
         <button id="menu" aria-expanded="false" aria-controls="nav" aria-label="Menü">
@@ -180,7 +186,7 @@
           alt=""
           loading="lazy"
           decoding="async" /><span
-          >Termin buchen – Frankfurt<small>Am Henninger-Turm<br />Hainer Weg 62, 60599 Frankfurt am Main</small></span
+          ><span class="sr-only">Termin buchen – </span>Frankfurt<small>Am Henninger-Turm<br />Hainer Weg 62, 60599 Frankfurt am Main</small></span
         ><svg
           aria-hidden="true"
           class="icon upRight"
@@ -205,7 +211,7 @@
           alt=""
           loading="lazy"
           decoding="async" /><span
-          >Termin buchen – Hofheim<small>K-Beauty & Head Spa<br />Langgasse 7, 65719 Hofheim am Taunus</small></span
+          ><span class="sr-only">Termin buchen – </span>Hofheim<small>K-Beauty & Head Spa<br />Langgasse 7, 65719 Hofheim am Taunus</small></span
         ><svg
           aria-hidden="true"
           class="icon upRight"

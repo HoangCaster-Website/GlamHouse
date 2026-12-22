@@ -244,6 +244,7 @@ function initReviews() {
   }
   function playback() {
     clearInterval(timer);
+    toggle.classList.toggle("paused", paused);
     toggle.textContent = paused ? "Diashow starten" : "Diashow pausieren";
     if (
       !paused &&

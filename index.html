@@ -102,7 +102,13 @@
           <a href="#gutscheine">Gutscheine</a>
         </nav>
         <button class="btn" data-book>
-          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 5h12q3 0 3 3v10q0 3-3 3H6q-3 0-3-3V8q0-3 3-3M7 2v6m10-6v6M3 11h18m-13 4h2m4 0h2"/></svg>
+          <svg class="calendar" viewBox="0 0 30 30" aria-hidden="true">
+            <g id="booking-calendar">
+              <path d="M23 14v9a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V9a3 3 0 0 1 3-3h11M8 3v6m8-6v6M3 12h15" />
+              <path d="m9 19 2.5 2.5L17 16" />
+            </g>
+            <path class="glint" fill="currentColor" stroke="none" d="M24 0Q24.5 7 30 7.5Q24.5 8 24 15Q23.5 8 18 7.5Q23.5 7 24 0" />
+          </svg>
           Termin buchen
         </button>
         <button id="menu" aria-expanded="false" aria-controls="nav" aria-label="Menü">
@@ -140,7 +146,13 @@
               <div class="locations">Frankfurt &amp; Hofheim</div>
               <p>Korean Head Spa, sanfte Facials und individuelles Styling für Wimpern und Brauen.</p>
               <div class="actions">
-                <button class="btn" data-book>Termin buchen <svg class="icon arrow" viewBox="0 0 24 16" fill="none" stroke="currentColor" stroke-linecap="round" aria-hidden="true"><path d="M1 8h21m-6-6 6 6-6 6"/></svg></button>
+                <button class="btn" data-book>
+                  <svg class="calendar" viewBox="0 0 30 30" aria-hidden="true">
+                    <use href="#booking-calendar" />
+                    <path class="glint" fill="currentColor" stroke="none" d="M24 0Q24.5 7 30 7.5Q24.5 8 24 15Q23.5 8 18 7.5Q23.5 7 24 0" />
+                  </svg>
+                  Termin buchen
+                </button>
                 <a class="line" href="#preise">Preisliste ansehen <svg class="icon arrow" viewBox="0 0 24 16" fill="none" stroke="currentColor" stroke-linecap="round" aria-hidden="true"><path d="M1 8h21m-6-6 6 6-6 6"/></svg></a>
               </div>
             </div>
@@ -5872,23 +5884,19 @@
             <p>Korean Facials, Lash Lifting und präzises Brow-Styling in Frankfurt-Sachsenhausen.</p>
             <div class="actions">
               <a
-                class="btn outline"
+                class="btn"
                 href="https://buchung.treatwell.de/ort/glamhouse-am-henninger-turm-lash-brows-facial/"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Termin buchen – Frankfurt (Treatwell, neuer Tab)"
-                >Termin buchen<svg
-                  aria-hidden="true"
-                  class="icon upRight"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.5"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                >
-                  <path d="M5 19 19 5M6 5h13v13" /></svg></a
-              ><a href="#kontakt-ffm" class="line">Studio entdecken</a>
+              >
+                <svg class="calendar" viewBox="0 0 30 30" aria-hidden="true">
+                  <use href="#booking-calendar" />
+                  <path class="glint" fill="currentColor" stroke="none" d="M24 0Q24.5 7 30 7.5Q24.5 8 24 15Q23.5 8 18 7.5Q23.5 7 24 0" />
+                </svg>
+                Termin buchen
+              </a>
+              <a href="#kontakt-ffm" class="line">Studio entdecken</a>
             </div>
           </article>
           <article class="place reveal" id="hofheim">
@@ -5922,23 +5930,19 @@
             <p>Korean Head Spa, mehrstufige Gesichtspflege und Lashes & Brows in der Hofheimer Altstadt.</p>
             <div class="actions">
               <a
-                class="btn outline"
+                class="btn"
                 href="https://buchung.treatwell.de/ort/glamhouse-k-beauty-head-spa-lashes-brows/"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Termin buchen – Hofheim (Treatwell, neuer Tab)"
-                >Termin buchen<svg
-                  aria-hidden="true"
-                  class="icon upRight"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.5"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                >
-                  <path d="M5 19 19 5M6 5h13v13" /></svg></a
-              ><a href="#kontakt-hof" class="line">Studio entdecken</a>
+              >
+                <svg class="calendar" viewBox="0 0 30 30" aria-hidden="true">
+                  <use href="#booking-calendar" />
+                  <path class="glint" fill="currentColor" stroke="none" d="M24 0Q24.5 7 30 7.5Q24.5 8 24 15Q23.5 8 18 7.5Q23.5 7 24 0" />
+                </svg>
+                Termin buchen
+              </a>
+              <a href="#kontakt-hof" class="line">Studio entdecken</a>
             </div>
           </article>
         </div>
@@ -5974,20 +5978,13 @@
             </p>
             <div class="actions">
               <button class="btn" data-book>
+                <svg class="calendar" viewBox="0 0 30 30" aria-hidden="true">
+                  <use href="#booking-calendar" />
+                  <path class="glint" fill="currentColor" stroke="none" d="M24 0Q24.5 7 30 7.5Q24.5 8 24 15Q23.5 8 18 7.5Q23.5 7 24 0" />
+                </svg>
                 Jetzt Termin buchen
-                <svg
-                  aria-hidden="true"
-                  class="icon arrow"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.5"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                >
-                  <path d="M3 12h18m-7-7 7 7-7 7" />
-                </svg></button
-              ><a href="#preise" data-category="head-spa" class="line">Head Spa entdecken</a>
+              </button>
+              <a href="#preise" data-category="head-spa" class="line">Head Spa entdecken</a>
             </div>
           </div>
         </div>
@@ -6125,19 +6122,13 @@
                 href="https://wa.me/4915156868888?text=Hallo%20GLAMHOUSE%2C%20ich%20m%C3%B6chte%20gern%20einen%20Gutschein%20kaufen."
                 target="_blank"
                 rel="noopener noreferrer"
-                >Per WhatsApp anfragen
-                <svg
-                  aria-hidden="true"
-                  class="icon upRight"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.5"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
                 >
-                  <path d="M5 19 19 5M6 5h13v13" /></svg
-              ></a>
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M4 16a9.5 9.5 0 1 1 4 4L2 22Z" />
+                  <path d="M7 8q0 7 8 9l2-2-3-2-1 1q-2-1-3-3l1-1-2-3Z" />
+                </svg>
+                Per WhatsApp anfragen
+              </a>
             </details>
           </div>
           <img
@@ -6187,42 +6178,33 @@
                   <dd>Geschlossen</dd>
                 </div>
               </dl>
-              <div class="actions">
+              <div class="studio-actions">
                 <a
                   class="btn"
                   href="https://buchung.treatwell.de/ort/glamhouse-am-henninger-turm-lash-brows-facial/"
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="Termin buchen – Frankfurt (Treatwell, neuer Tab)"
-                  >Termin buchen<svg
-                    aria-hidden="true"
-                    class="icon upRight"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="1.5"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                  >
-                    <path d="M5 19 19 5M6 5h13v13" /></svg></a
-                ><a
-                  class="line"
+                >
+                  <svg class="calendar" viewBox="0 0 30 30" aria-hidden="true">
+                    <use href="#booking-calendar" />
+                    <path class="glint" fill="currentColor" stroke="none" d="M24 0Q24.5 7 30 7.5Q24.5 8 24 15Q23.5 8 18 7.5Q23.5 7 24 0" />
+                  </svg>
+                  Termin buchen
+                </a>
+                <a
+                  class="studio-route"
                   href="https://www.google.com/maps/dir/?api=1&amp;destination=Hainer%20Weg%2062%2C%2060599%20Frankfurt%20am%20Main"
                   target="_blank"
                   rel="noopener noreferrer"
-                  >Route planen
-                  <svg
-                    aria-hidden="true"
-                    class="icon upRight"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="1.5"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                  >
-                    <path d="M5 19 19 5M6 5h13v13" /></svg
-                ></a>
+                  aria-label="Route planen – Frankfurt (Google Maps, neuer Tab)"
+                >
+                  <svg viewBox="0 0 24 30" aria-hidden="true">
+                    <path d="M21 11c0 6-9 15-9 15S3 17 3 11a9 9 0 1 1 18 0Z" />
+                    <circle cx="12" cy="11" r="3.25" />
+                  </svg>
+                  Route planen
+                </a>
               </div>
               <div class="map" data-location="Hainer Weg 62, 60599 Frankfurt am Main">
                 <p>
@@ -6272,42 +6254,33 @@
                   <dd>Geschlossen</dd>
                 </div>
               </dl>
-              <div class="actions">
+              <div class="studio-actions">
                 <a
                   class="btn"
                   href="https://buchung.treatwell.de/ort/glamhouse-k-beauty-head-spa-lashes-brows/"
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="Termin buchen – Hofheim (Treatwell, neuer Tab)"
-                  >Termin buchen<svg
-                    aria-hidden="true"
-                    class="icon upRight"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="1.5"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                  >
-                    <path d="M5 19 19 5M6 5h13v13" /></svg></a
-                ><a
-                  class="line"
+                >
+                  <svg class="calendar" viewBox="0 0 30 30" aria-hidden="true">
+                    <use href="#booking-calendar" />
+                    <path class="glint" fill="currentColor" stroke="none" d="M24 0Q24.5 7 30 7.5Q24.5 8 24 15Q23.5 8 18 7.5Q23.5 7 24 0" />
+                  </svg>
+                  Termin buchen
+                </a>
+                <a
+                  class="studio-route"
                   href="https://www.google.com/maps/dir/?api=1&amp;destination=Langgasse%207%2C%2065719%20Hofheim%20am%20Taunus"
                   target="_blank"
                   rel="noopener noreferrer"
-                  >Route planen
-                  <svg
-                    aria-hidden="true"
-                    class="icon upRight"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="1.5"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                  >
-                    <path d="M5 19 19 5M6 5h13v13" /></svg
-                ></a>
+                  aria-label="Route planen – Hofheim (Google Maps, neuer Tab)"
+                >
+                  <svg viewBox="0 0 24 30" aria-hidden="true">
+                    <path d="M21 11c0 6-9 15-9 15S3 17 3 11a9 9 0 1 1 18 0Z" />
+                    <circle cx="12" cy="11" r="3.25" />
+                  </svg>
+                  Route planen
+                </a>
               </div>
               <div class="map" data-location="Langgasse 7, 65719 Hofheim am Taunus">
                 <p>
@@ -6435,7 +6408,7 @@
           alt=""
           loading="lazy"
           decoding="async" /><span
-          >Termin buchen – Frankfurt<small>Am Henninger-Turm<br />Hainer Weg 62, 60599 Frankfurt am Main</small></span
+          ><span class="sr-only">Termin buchen – </span>Frankfurt<small>Am Henninger-Turm<br />Hainer Weg 62, 60599 Frankfurt am Main</small></span
         ><svg
           aria-hidden="true"
           class="icon upRight"
@@ -6460,7 +6433,7 @@
           alt=""
           loading="lazy"
           decoding="async" /><span
-          >Termin buchen – Hofheim<small>K-Beauty & Head Spa<br />Langgasse 7, 65719 Hofheim am Taunus</small></span
+          ><span class="sr-only">Termin buchen – </span>Hofheim<small>K-Beauty & Head Spa<br />Langgasse 7, 65719 Hofheim am Taunus</small></span
         ><svg
           aria-hidden="true"
           class="icon upRight"
