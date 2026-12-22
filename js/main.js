@@ -30,9 +30,11 @@ document.addEventListener("focusin", (e) => {
 });
 const sections = all("main section[id]").filter((el) => $('#nav a[href="#' + el.id + '"]'));
 function onScroll() {
-  document.body.classList.toggle("scrolled", scrollY > 15);
   $("#top").hidden = scrollY < 670;
-  const current = sections.findLast((el) => el.getBoundingClientRect().top <= innerHeight * 0.35);
+  const current = sections.findLast((el) => {
+    const link = $('#nav a[href="#' + el.id + '"]');
+    return (menu.offsetWidth || link.offsetWidth) && el.getBoundingClientRect().top <= innerHeight * 0.35;
+  });
   const active = $("nav [aria-current]");
   if (current && active?.hash !== "#" + current.id) {
     active?.removeAttribute("aria-current");
@@ -80,17 +82,55 @@ function carousel(el, change) {
     { passive: true },
   );
 }
-function initHero() {
-  const slides = all(".slide");
+function initShowcase() {
+  const showcase = $(".showcase");
+  const slides = all("img", showcase);
+  const controls = $(".photo-nav", showcase);
+  const count = $(".photo-count", controls);
+  const announcement = $("[aria-live]", controls);
   let index = 0;
-  carousel($(".slideshow"), (dir) => {
-    index = (index + dir + slides.length) % slides.length;
-    slides.forEach((slide, i) => slide.setAttribute("aria-hidden", i !== index));
-    $(".counter span").textContent = String(index + 1).padStart(2, "0");
-    $(".counter i").style.setProperty("--progress", (index + 1) / slides.length);
+  controls.hidden = slides.length < 2;
+  carousel(showcase, (step) => {
+    index = (index + step + slides.length) % slides.length;
+    slides.forEach((image, i) => image.setAttribute("aria-hidden", i !== index));
+    $("span", count).textContent = String(index + 1).padStart(2, "0");
+    count.style.setProperty("--progress", (index + 1) / slides.length);
+    announcement.textContent = `Bild ${index + 1} von ${slides.length} – ${slides[index].alt}`;
+  });
+}
+
+function initServices() {
+  const choices = all(".service button");
+  choices.forEach((button) => {
+    button.onclick = () => {
+      const top = button.getBoundingClientRect().top;
+      choices.forEach((other) => {
+        other.setAttribute("aria-pressed", other === button);
+        document.getElementById(other.getAttribute("aria-controls")).hidden = other !== button;
+      });
+      // Keep the selected treatment in view when an inline mobile preview closes above it.
+      if (matchMedia("(max-width: 760px)").matches) {
+        const offset = button.getBoundingClientRect().top - Math.min(top, innerHeight / 3);
+        window.scrollBy({ top: offset, behavior: "instant" });
+      }
+    };
   });
 }
 function initPrices() {
+  // Keep the full treatment information readable even without scripting.
+  function expand(row, open) {
+    $(".name button", row)?.setAttribute("aria-expanded", open);
+    all(".desc, .extras", row).forEach((el) => (el.hidden = !open));
+  }
+  all(".row").forEach((row) => {
+    if (!$(".desc, .extras", row)) return;
+    const name = $(".name", row);
+    const button = document.createElement("button");
+    button.textContent = name.textContent.trim();
+    name.replaceChildren(button);
+    expand(row, false);
+    button.onclick = () => expand(row, button.getAttribute("aria-expanded") !== "true");
+  });
   const tabs = all("[data-studio]");
   function select(id) {
     const old = $(".priceList:not([hidden])");
@@ -105,7 +145,10 @@ function initPrices() {
   function showGroup(group) {
     const details = $('.priceList:not([hidden]) details[data-group="' + group + '"]');
     if (!details) return;
-    all(".priceList details").forEach((d) => (d.open = d === details));
+    all(".priceList details").forEach((d) => {
+      d.open = d === details;
+      d.classList.toggle("selected-group", d.dataset.group === group);
+    });
   }
   tabs.forEach((b) => (b.onclick = () => select(b.dataset.studio)));
   all("[data-category]").forEach((a) => (a.onclick = () => showGroup(a.dataset.category)));
@@ -119,6 +162,7 @@ function initPrices() {
     if (row?.classList.contains("row")) {
       select(hash.split("-")[0]);
       showGroup(row.closest("details").dataset.group);
+      expand(row, true);
       row.scrollIntoView();
     }
     if (all("#prices-ffm details").some((d) => d.dataset.group === hash)) {
@@ -136,7 +180,7 @@ function initGallery() {
   const box = $("#lightbox"),
     image = $("img", box);
   let filtered = [],
-    limit = 8,
+    limit = 4,
     idx = 0;
   function render() {
     items.forEach((b) => (b.hidden = true));
@@ -151,7 +195,9 @@ function initGallery() {
       if (category === "Alle") return b.dataset.meta !== "Beispielbild";
       return b.dataset.meta.endsWith(" · " + category);
     });
-    limit = 8;
+    const featured = category === "Alle";
+    $(".gallery").classList.toggle("featured", featured);
+    limit = featured ? 4 : 8;
     render();
   }
   more.onclick = () => {
@@ -167,7 +213,8 @@ function initGallery() {
     const b = filtered[idx];
     image.src = b.dataset.src;
     image.alt = $("img", b).alt;
-    $("figcaption", box).textContent = b.getAttribute("aria-label") + " · " + (idx + 1) + " / " + filtered.length;
+    $("figcaption", box).textContent =
+      b.getAttribute("aria-label") + " · " + (idx + 1) + " / " + filtered.length;
     $(".arrows", box).hidden = filtered.length < 2;
   }
   items.forEach(
@@ -260,7 +307,8 @@ function initMaps() {
   });
 }
 if (main) {
-  initHero();
+  initShowcase();
+  initServices();
   initPrices();
   initGallery();
   initReviews();
